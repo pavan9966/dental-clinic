@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dental Appointment Booking</title>
+<style>
+  body {
+    font-family: 'Times New Roman', Times, serif;
+
+  
+   
+  }
+  header {
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+    padding-top: 0px;
+    
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 3%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 180px;
+    height: 80px;
+}
+
+.logo h2 {
+    color: #0097a7;
+    font-size: 24px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav ul li a:hover {
+    color: #00acc1;
+}
+
+.btn1 {
+    display: inline-block;
+    background: #00acc1;
+    color: #fff;
+    padding: 5px 5px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn1:hover {
+    background: #e5533d;
+    transform: translateY(-3px);
+}
+
+
+.menu-btn {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+ .toast {
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #28a745;
+                color: #fff;
+                padding: 10px 20px;
+                border-radius: 8px;
+                font-weight: 600;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 9999;
+                display: none;
+                animation: slideDown 0.4s ease;
+            }
+.header1 {
+                margin-top: 0px;
+                background-color: #d7e4f8;
+                color: black;
+                text-align: center;
+                padding: 30px 20px;
+                
+            }
+
+            .header1 h1 {
+                font-size: 35px;
+            }
+
+            .header1 p {
+                font-size: 18px;
+                opacity:0.9;
+            }
+
+
+
+
+
+
+
+
+  .hamburger{
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+
+  }
+  .hamburger span{
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+  .hamburger .active span:nth-child(1){
+    transform: translateY(7.5px) rotate(45deg);
+  }
+  .hamburger .active span:nth-child(2){
+    opacity: 0;
+
+  }
+  .hamburger .active span:nth-child(3){
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+/*mobile*/
+
+@media(max-width:768px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: white;
+        display: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+    }
+
+    nav.active {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        padding: 20px;
+        gap: 18px;
+    }
+}
+
+
+
+
+
+
+  .container {
+    background: #ffffff;
+    max-width: 550px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px blue;
+    background-color: rgb(236, 183, 236);
+  }
+
+  h2 {
+    text-align: center;
+    color: blue;
+  }
+
+  label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    
+    
+  }
+
+  input, select {
+    width: 90%;
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 9px;
+    border: none;
+    color: black;
+    
+
+  }
+   .form-row {
+                display: flex;
+                gap:20px;
+
+            }
+
+            .form-group {
+                flex:1;
+                margin-bottom: 18px;
+                display: flex;
+                flex-direction: column;
+            }
+
+            label {
+                font-weight: 600;
+                margin-bottom: 6px;
+                font-size: 14px;
+            }
+  
+  
+
+  button {
+    margin-top: 20px;
+    padding: 6px;
+    background: #5ea4eb;
+    width: 80%;
+
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #04488b;
+  }
+
+  #confirmation {
+    display: none;
+    text-align: center;
+  }
+
+  #confirmation p {
+    margin: 5px 0;
+  }
+</style>
+</head>
+<body>
+    <header>
+
+<div class="navbar">
+
+<div class="logo">
+<img src="dental clinic logo.png" alt="logo">
+
+</div>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<nav id="navMenu">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="service.html">Services</a></li>
+<li><a href="testimonial.html">Testimonials</a></li>
+<li><a href="doctor.html">Doctor's Directory</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="appointment.html" class="btn1">Book Appointment</a></li>
+</ul>
+</nav>
+
+</div>
+
+</header>
+ <div id="toast" class="toast"></div>
+        <div class="header1">
+            <h1>Bright Smile Dental Clinic</h1>
+            <p>Book Your Appointment in 60 Seconds</p>
+        </div>
+        <br>
+        
+<div class="container">
+
+  <h2> Book an Appointment <br>at Bright Smile Dental Clinic</h2>
+  
+
+  <!-- Booking Form -->
+  <div id="bookingForm">
+
+    <label class="bold-label">Patient Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label class="bold-label">Phone Number</label>
+    <input type="text" id="phone" placeholder="Enter phone number">
+
+    <label class="bold-label">Age</label>
+    <input type="text" id="age" placeholder="Enter age">
+
+    <label class="bold-label">Select Gender</label>
+    <select id="Gender">
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <label class="bold-label">Select Service</label>
+    <select id="service">
+      <option>Checkup</option>
+      <option>Cleaning</option>
+      <option>Filling</option>
+      <option>Other</option>
+    </select>
+
+    <label class="bold-label">Select Date</label>
+    <input type="date" id="date">
+
+    <label class="bold-label">Select Time</label>
+    <select id="time">
+      <option>10:00 AM</option>
+      <option>11:30 AM</option>
+      <option>2:00 PM</option>
+    </select>
+    
+    <div class="form-group">
+                    <label>Reason for Visit</label>
+                    <textarea id="reason" rows="4" placeholder="Enter your reason for visit" required></textarea>
+                </div>
+
+    <button onclick="bookAppointment()">Confirm Appointment</button>
+
+  </div>
+
+  <!-- Confirmation Message -->
+  <div id="confirmation">
+    <h3>✅ Appointment Confirmed!</h3>
+    <p id="confName"></p>
+    <p id="confService"></p>
+    <p id="confDate"></p>
+    <p id="confTime"></p>
+    <button onclick="bookAgain()">Book Another</button>
+  </div>
+
+</div>
+
+<script>
+function bookAppointment() {
+  var name = document.getElementById("name").value;
+  var phone = document.getElementById("phone").value;
+  var service = document.getElementById("service").value;
+  var date = document.getElementById("date").value;
+  var time = document.getElementById("time").value;
+
+  if (name == "" || phone == "") {
+    alert("Please enter your name and phone number");
+    return;
+  }
+
+  document.getElementById("confName").innerText = "Name: " + name;
+  document.getElementById("confService").innerText = "Service: " + service;
+  document.getElementById("confDate").innerText = "Date: " + date;
+  document.getElementById("confTime").innerText = "Time: " + time;
+
+  document.getElementById("bookingForm").style.display = "none";
+  document.getElementById("confirmation").style.display = "block";
+}
+
+function bookAgain() {
+  document.getElementById("name").value = "";
+  document.getElementById("phone").value = "";
+  document.getElementById("date").value = "";
+
+  document.getElementById("confirmation").style.display = "none";
+  document.getElementById("bookingForm").style.display = "block";
+}
+</script>
+<script>
+
+function toggleMenu(){
+document.getElementById("navMenu").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("navMenu").classList.remove("active");
+});
+});
+
+</script>
+
+
+</body>
+</html>
