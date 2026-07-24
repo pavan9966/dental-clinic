@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Bright Smile Clinic</title>
+    <style>
+    
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:white;
+            color: black; 
+            line-height: 1.6;
+        }
+
+        header {
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 3%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 180px;
+    height: 80px;
+}
+
+.logo h2 {
+    color: #0097a7;
+    font-size: 24px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav ul li a:hover {
+    color: #00acc1;
+}
+
+.btn1 {
+    display: inline-block;
+    background: #00acc1;
+    color: #fff;
+    padding: 5px 5px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn1:hover {
+    background: #e5533d;
+    transform: translateY(-3px);
+}
+
+
+.menu-btn {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+@media(max-width:768px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: white;
+        display: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+    }
+
+    nav.active {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        padding: 20px;
+        gap: 18px;
+    }
+
+    .hero-section {
+        height: auto;
+        padding: 30px 18px;
+        margin-bottom: 0 px;
+    }
+
+    .hero-title h1 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .hero-title h2 {
+        font-size: 20px;
+        line-height: 1.3;
+        margin: 8px 0;
+    }
+
+    .hero-title p {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-top: 37px;
+    }
+
+    .appointment-btn {
+        margin: 20px 0 0;
+        padding: 12px 28px;
+    }
+
+    .hero-stats {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+        height: auto;
+        padding: 16px;
+        width: calc(100% - 20px) !important;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 380px;
+    }
+
+    .stat-card {
+        width: 100% !important;
+        margin: 0 !important;
+        height: auto;
+        padding: 16px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .stat-card h3 {
+        font-size: 22px !important;
+        padding: 0 0 6px !important;
+    }
+
+    .stat-card span {
+        display: block !important;
+        margin: 0 !important;
+        font-size: 16px !important;
+        text-align: center !important;
+    }
+
+    .testimonials .title {
+        margin-top: 270px;
+        margin-bottom: -20px;
+     
+    }
+
+    .grid-1 {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+        padding: 0 16px 24px;
+        margin-top: 10px;
+    }
+
+    .grid-2 {
+          grid-template-columns: 1fr !important;
+        gap: 20px;
+        padding: 0 16px 24px;
+        margin-top: -10px;
+    }
+
+    .card,
+    .card-2 {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
+
+    .card .name,
+    .card .stars,
+    .card h4,
+    .card .description,
+    .card-2 .name {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .card .description {
+        padding: 0 4px;
+    }
+}
+
+        .hero-section {
+            align-items: center;
+            padding: 30px 40px;
+            text-align: center;
+            height: 270px;
+            background:linear-gradient(to bottom, rgba(183, 206, 230, 0.7),rgba(10, 102, 240, 0.3)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPe1gZYD4tr_mfzdbba_BiFh1_IS5oDPHY6xvM5V8P8g&s') center/cover no-repeat;
+        }
+
+        .hero-title h1 {
+            font-size: 32px;
+            color: blue;
+        }
+
+        .hero-title h2 {
+            color: rgb(36, 36, 92);
+            font-size: 27px;
+            text-align: center;
+        }
+
+        .hero-title p {
+            font-size: 19px;
+            text-align: center;
+            color: rgb(22, 1, 46);
+        }
+
+        .appointment-btn {
+            display: inline-block;
+             margin: 25px 50px;
+             padding:14px 60px;
+            border-radius:23px;
+            background:#eec81f;
+            font-size:15px;
+             font-weight:600;
+            transition:transform 0.4s ease-out;
+            width: auto;
+            text-decoration: none;
+        }
+
+        .appointment-btn a {
+            text-decoration: none;
+            color: azure;
+        }
+
+        .appointment-btn:hover {
+            transform: translateY(-8px);
+            background-color: #323de0; 
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            background: linear-gradient(135deg, rgba(142, 194, 209, 0.8),rgba(231, 231, 223, 0.8)) ;
+            width: 100%;
+            height: 20vh;
+        }
+
+        .stat-card {
+            box-sizing: border-box;
+            box-shadow: 0 10px 20px rgba(10, 0, 0, 0.3);
+            background: #b3b6df;
+            height: 100px;
+            border-radius: 15px;
+            border: 4px solid none;
+            width: 250px;
+            margin: 10px 80px;
+        }
+
+        .stat-card h3 {
+            font-size: 23px;
+            padding: 10px 5px;
+            text-align: center;
+        }
+
+          .stat-card span {
+            font-size: 18px;
+            margin-left: 70px;
+            text-align: center;
+        }
+
+        .testimonials {
+            background: aliceblue;
+        }
+
+        .title {
+            font-size: 32px;
+            color: #323de0;
+            font-weight: 600;
+            text-align: center;
+            padding: 30px;
+            margin-top: 1px;
+        }
+
+        .grid-1 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+            padding: 0 20px 30px;
+        }
+
+        .card {
+            box-sizing: border-box;
+            box-shadow:2px 5px 8px rgba(59, 22, 194, 0.4);
+            border-radius: 25px;
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            margin: 0 auto;
+            padding: 16px;
+            border: 2px solid rgb(104, 104, 212);
+        }
+
+        .card img {
+            display: block;
+            border: 1px solid rgb(152, 152, 184);
+            object-fit:  cover;
+            width: 100%;
+            max-width: 180px;
+            height: 180px;
+            border-radius: 22px;
+            margin: 0 auto 10px;
+        }
+
+        .card .name {
+            font-size: 20px;
+            color: #323de0;
+            font-weight: 600;
+            padding: 5px;
+            text-align: center;
+        }
+
+        .card .stars {
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .card h4 {
+            font-size: 16px;
+            text-align: center;
+            color: #f58505;
+        }
+
+        .card .description {
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.5;
+            padding: 0 4px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+            padding: 0 20px 30px;
+        }
+
+        .card-2 {
+            box-sizing: border-box;
+            box-shadow:2px 5px 8px rgba(59, 22, 194, 0.4);
+            border-radius: 25px;
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            margin: 0 auto;
+            padding: 12px;
+            border: 2px solid rgb(230, 144, 15);
+            transition: transform 0.4 ease-out;
+        }
+
+        .card-2:hover {
+            transform: translateY(-7px);
+        }
+
+        .card-2 img {
+            display: block;
+            object-fit: cover;
+            width: 100%;
+            max-width: 340px;
+            height: 180px;
+            border-radius: 21px;
+            margin: 0 auto 10px;
+        }
+
+        .card-2 .name {
+            font-size: 20px;
+            text-align: center;
+            color: rgb(151, 92, 4);
+            font-weight: 600;
+            padding: 5px;
+        }
+
+        .card-2 a {
+            color: #051b3b;
+            text-decoration: none;
+            font-weight:bold;
+            display: block;
+            border: none;
+            border-radius: 5px;
+            background: #ffcc00;
+            padding: 10px 20px;
+            text-align: center;
+            margin: 15px auto 0;
+            width: 100%;
+            max-width: 150px;
+        }
+
+        .card-2 a:hover {
+            color: #ffcc00;
+            background: #092e66;
+        }
+
+        footer {
+            background: #1a4381;
+            height: 100px;
+            margin-top: 25px;
+        }
+
+        footer p {
+            text-align: center;
+            font-size: 18px;
+            padding-top: 20px;
+        }
+
+        footer h3 {
+            text-align: center;
+            font-size:15px;
+        }
+      
+     
+
+    </style>
+
+</head>
+<body>
+
+    <header>
+
+<div class="navbar">
+
+<div class="logo">
+<img src="dental clinic logo.png" alt="logo">
+
+</div>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<nav id="navMenu">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="aboutus.html">About Us</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="testimonial.html">Testimonials</a></li>
+<li><a href="doctor.html">Doctor's Directory</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="appointment.html" class="btn1">Book Appointment</a></li>
+</ul>
+</nav>
+
+</div>
+
+</header>
+
+ <!--hero section-->
+    <div class="hero-section">
+
+        <div class="hero-title">
+            <h1>WELCOME TO BRIGHT SMILE DENTAL</h1>
+            <h2>YOUR SMILE, OUR PRIORITY</h2>
+            <p>Most Truted Dental Clinic. We provide pain-free, advanced dental traetment with 100% hygiene and care.
+               From teeth cleaning to full smile makeover, our expert doctors ensure you leave with confidence and a helathy smile.
+               &#129463; Over 1,000+ happy pateints trust us.&#129463;
+            </p>
+        </div>
+
+        <div class="appointment-btn">
+            <a href="appointment.html">Book Appointment</a>
+        </div>
+    </div>
+
+<!--stats-->
+     <div class="hero-stats">
+
+        <div class="stat-card">
+            <div><h3>1000+</h3><span>Happy Patients</span></div>
+            </div>
+
+            <div class="stat-card">
+            <div><h3>10+</h3><span>Years Experience</span></div>
+            </div>
+
+            <div class="stat-card">
+            <div><h3>5 &#9733;</h3><span>Google Ratings.</span></div>
+        </div>
+     </div>
+
+<!---text testimonials-->
+
+     <div class="testimonials">
+
+        <div class="title">Reviews & Feedbacks</div>
+           <div class="grid-1">
+
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXKt6OpGc7iHjVJSEUr9pV7EyG821ENIwipSvKStOVTQ&s=10">
+                <div class="name">Rakhi N.</div>
+                <div class="stars"><span style="color:rgb(56, 56, 214)">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                <h4>Teeth Cleaning</h4>
+                <div class="description">"Best dental clinic. Dr. was very gentle. My RCT was completely painless."</div>
+              
+            </div>
+
+             <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP66xZe_6NzZqJBWm79x8S2MHyt4QklAK-9-jQ-IRAFw&s=10">
+                <div class="name">Pawan K.</div>
+                <div class="stars"><span style="color:rgb(56, 56, 214)">&#9733;&#9733;&#9733;&#9733;</span></div>
+                <h4>Braces</h4>
+                <div class="description">"Got my braces done here. Staff is very supportive and clinic is super hygeinic."</div>
+              
+            </div>
+
+             <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoBZMbGGhIEJz5Wfyu28MI2yI1np-3qUco1VU9-2oZvg&s=10">
+                <div class="name">Chaithanya </div>
+                <div class="stars"><span style="color:rgb(56, 56, 214)">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                <h4>Dental Implant</h4>
+                <div class="description">"They helped me in my emergency. I got my smile back after implant."</div>
+              
+            </div>
+
+             <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYjoR0CkS1HN2mR5sbbRKcnCnXsRn9y_zJ7dwSBdqc4Q&s=10">
+                <div class="name">Fathima S.</div>
+                <div class="stars"><span style="color:rgb(56, 56, 214)">&#9733;&#9733;&#9733;&#9733;&#11240;</span></div>
+                <h4>Kids Dentistry</h4>
+                <div class="description">"Best service for the kids. My son enjoyed the treatment and did not get scared. "</div>
+              
+            </div>
+
+             <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTxoJOzDhj-8nkfEfAibh9ZBeMDnUplrTgTBnScLo39A&s=10">
+                <div class="name">Govardhan </div>
+                <div class="stars"><span style="color:rgb(56, 56, 214)">&#9733;&#9733;&#9733;&#9733;</span></div>
+                <h4>Full Mouth Rehab</h4>
+                <div class="description">"Affordable price and EMI option friendly. Very professional team."</div>
+              
+            </div>
+
+             <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ747MQKGwgXl1YEG7Fguf7qp7FWhpEoI3fdse-ZgbDdQ&s=10">
+                <div class="name">Swathy G.</div>
+                <div class="stars"><span style="color:rgb(56, 56, 214)">&#9733;&#9733;&#9733;&#9733;&#11240;</span></div>
+                <h4>Whitening</h4>
+                <div class="description">"I got my teeth whitening result in just 1 week. Highly recommended!"</div>
+              
+            </div>
+
+           </div>
+           <br>
+           <hr>
+     
+
+<!--Patient video reviews-->
+     <div class="title">Video Reviews</div>
+
+     <div class="grid-2">
+
+        <div class="card-2">
+            <img src="https://i.ytimg.com/vi/h43OcQgclcs/hqdefault.jpg?sqp=-oaymwEnCPYBEIoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDzjgjoFRolv70zXsvxL12FmvWZEQ">
+            <div class="name">Mr.Saadaan Khan <br> (Nagpur)</div>
+            <a href="https://youtu.be/h43OcQgclcs?si=4c0bF7xm944gh0mr" >View Review</a>
+        </div>
+
+         <div class="card-2">
+            <img src="https://i.ytimg.com/vi/dkdhzoqNRV4/hqdefault.jpg?sqp=-oaymwEnCPYBEIoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDCGL1u-7Abye_MtQRtG7ywnI1TZw">
+            <div class="name">Mr.Rahul Soni <br>(Delhi)</div>
+            <a href="https://youtu.be/dkdhzoqNRV4?si=mZlUJy3YSmvpqkIs">View Review</a>
+        </div>
+
+         <div class="card-2">
+            <img src="https://i.ytimg.com/vi/kqCI7UE7n_0/hqdefault.jpg?sqp=-oaymwEnCPYBEIoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLASZkdNw5VxTH2fP0AlugcXGSYy7A">
+            <div class="name">Mrs. Unnati Uppal<br> (Punjab)</div>
+            <a href="https://youtu.be/kqCI7UE7n_0?si=LPYXVY3CtE51x25R">View Review</a>
+        </div>
+
+         <div class="card-2">
+            <img src="https://i.ytimg.com/vi/INoTy6ePup0/hqdefault.jpg?sqp=-oaymwEnCPYBEIoBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDPR9xTY_UNg3Mc2W5A0abQjkSsOw">
+            <div class="name">Mr.Ram Shorya<br> (Pune)</div>
+            <a href="https://youtu.be/INoTy6ePup0?si=6wUEq--CMxjNlFpl">View Review</a>
+        </div>
+
+         <div class="card-2">
+            <img src="https://i.ytimg.com/vi/3FG80zCOip8/hqdefault.jpg?sqp=-oaymwFBCPYBEIoBSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AHUBoAC4AOKAgwIABABGGUgVihVMA8=&rs=AOn4CLAuzUMAl1Y_AkE2nf0zwyQriXEqeg" >
+            <div class="name">Mr.Rangnath Swami<br> (Kerala)</div>
+            <a href="https://youtu.be/3FG80zCOip8?si=nUnGAo236KKrX5Cc">View Review</a>
+        </div>
+
+
+         <div class="card-2">
+            <img src="https://i.ytimg.com/vi/IHC5ZmtQJj4/hqdefault.jpg?sqp=-oaymwFBCPYBEIoBSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AHUBoAC4AOKAgwIABABGGUgWihOMA8=&rs=AOn4CLDPqGWhNYAR8hIrcMZuzqy7t4sTEA">
+            <div class="name">Mrs. Meghna Wadhwa <br>(Mumbai)</div>
+            <a href="https://youtu.be/IHC5ZmtQJj4?si=UCgbGNZ92DSc0T3D">View Review</a>
+        </div>
+
+
+     </div>
+
+     </div>
+
+     <footer>
+        <p>&copy; 2026 Bright Smile Dental clinic | All rights Reserved.</p>
+        <h3>&#9993; @brightdentalhelp.com | &#9990; +123 23456 34587</h3>
+     </footer>
+
+     <script>
+
+function toggleMenu(){
+document.getElementById("navMenu").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("navMenu").classList.remove("active");
+});
+});
+
+</script>
+
+
+</body>
+
+</html>
+
