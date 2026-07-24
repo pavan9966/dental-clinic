@@ -1,0 +1,402 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Dr. Directory</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: poppins, sans-serif;
+            }
+
+            body {
+                background-color: aliceblue;
+                color: #333;
+            
+            }
+
+            header {
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 3%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 180px;
+    height: 80px;
+}
+
+.logo h2 {
+    color: #0097a7;
+    font-size: 24px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav ul li a:hover {
+    color: #00acc1;
+}
+
+.btn1 {
+    display: inline-block;
+    background: #00acc1;
+    color: #fff;
+    padding: 5px 5px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn1:hover {
+    background: #e5533d;
+    transform: translateY(-3px);
+}
+
+
+.menu-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    font-size: 30px;
+    cursor: pointer;
+    background: #e7f8fa;
+    border: 2px solid #0097a7;
+    border-radius: 5px;
+    color: #007c89;
+    line-height: 1;
+    position: relative;
+    z-index: 1001;
+}
+
+            .c1 {
+                background: linear-gradient(90deg, #b1bed1, #dceaec);
+                color:black;
+                text-align: center;
+                padding: 40px 20px;
+            }
+            
+            .c1 h1 {
+                font-size: 32px;
+                margin-bottom: 5px;
+            }
+
+            .c1 p {
+                font-size: 16px;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 50px auto;
+                padding: 20px;
+            }
+
+            .page-title {
+                text-align: center;
+                font-size: 40px;
+                color: #0d6efd;
+                margin-top: 30px;
+                margin-bottom: 40px;
+            }
+
+            .doctors-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 35px;
+            }
+
+            .doctor-card {
+                background-color: #fff;
+                border-radius: 15px;
+                padding: 25px;
+                text-align: center;
+                width: 550px;
+                box-shadow: 0 5px 20px rgba(13,110,253,0.3);
+                transition: 0.3s;
+                margin-left: 60px;
+                border: 2px solid darkblue;
+            }
+
+            .doctor-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 10px 30px rgba(13,110,253,0.5);
+            }
+
+            .doctor-card img {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+                margin-bottom: 15px;
+                border: 4px solid #e7f1ff;
+            }
+
+            .doctor-card h3 {
+                color: 0d6efd;
+                font-size: 20px;
+                margin-bottom: 5px;
+            }
+
+            .speciality {
+                color: #00b4d8;
+                font-weight: 600;
+                margin-bottom: 5px;
+            }
+            
+            .exp {
+                color:#666;
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .about {
+                color: #444;
+                font-size: 14px;
+                margin-bottom: 20px;
+                line-height: 1.5;
+            }
+
+            .btn-book {
+                display: inline-block;
+                padding: 10px 20px;
+                background-color: #0d6efd;
+                color: #fff;
+                text-decoration: none;
+                border-radius: 8px;
+                font-weight: 600;
+                transition: 0.3s;
+            }
+
+            .btn-book:hover {
+                background-color: #0056b3;
+            }
+
+            footer {
+                text-align: center;
+                padding: 30px;
+                background-color: #051938;
+                color: #fff;
+                margin-bottom: -40px;
+                margin-top: 30px;
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    margin: 30px 15px;
+                    padding: 0;
+                }
+
+                .page-title {
+                    font-size: 30px;
+                    margin-top: 20px;
+                    margin-bottom: 25px;
+                }
+
+                .doctors-grid {
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                }
+
+                .doctor-card {
+                    width: 100%;
+                    margin-left: 0;
+                    padding: 20px 15px;
+                }
+            }
+
+            @media(max-width:768px) {
+
+                .navbar {
+                    padding: 10px 15px;
+                }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: white;
+        display: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+    }
+
+    nav.active {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        padding: 20px;
+        gap: 18px;
+    }
+}
+        </style>
+    </head>
+    <body>
+
+        <header>
+
+<div class="navbar">
+
+<div class="logo">
+<img src="dental.png" alt="logo">
+
+</div>
+
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+
+<nav id="navMenu">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="aboutus.html">About Us</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="testimonial.html">Testimonials</a></li>
+<li><a href="doctor.html">Doctor's Directory</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="appointment.html" class="btn1">Book Appointment</a></li>
+</ul>
+</nav>
+
+</div>
+
+</header>
+        <div class="c1">
+            <h1>Bright Smile Dental Clinic</h1>
+            <p>Meet Our Expert Dental Team</p>
+        </div>
+
+        <di class="container">
+            <h2 class="page-title">Our Doctors</h2>
+
+            <div class="doctors-grid">
+                
+                <div class="doctor-card">
+                    <img src="https://thumbs.dreamstime.com/b/portrait-pretty-female-dentist-uniform-dental-clinic-278271378.jpg">
+                    <h3>Dr. Priya Sharma</h3>
+                    <p class="speciality">Orthodontist | MDS</p>
+                    <p class="exp">12+ years of experience</p>
+                    <p class="about">Specialist in Braces, Aligners & Smile Design</p>
+                    <a href="appointment.html" class="btn-book">Book Appointment</a>
+                </div>
+            
+
+                
+                    <div class="doctor-card">
+                        <img src="https://t3.ftcdn.net/jpg/02/69/36/62/360_F_269366251_jqcHWQeyCbUwIBLybjo1WrdJnwe4Hv8q.jpg">
+                        <h3>Dr. Rahul Verma</h3>
+                        <p class="speciality">Oral Surgeon | MDS</p>
+                        <p class="exp">12+ years of experience</p>
+                        <p class="about">Expert in Implants, Wisdom Tooth & Surgery</p>
+                        <a href="appointment.html" class="btn-book">Book Appointment</a>
+                    </div>
+               
+
+                    
+                        <div class="doctor-card">
+                            <img src="https://c8.alamy.com/comp/2JFP4Y0/a-beautiful-confident-female-dentist-sitting-in-her-doctors-rooms-a-confident-brunette-woman-working-on-a-digital-tablet-while-sitting-in-her-2JFP4Y0.jpg">
+                            <h3>Dr. Sneha Patil</h3>
+                            <p class="speciality">Pediatric Dentist | MDS</p>
+                            <p class="exp">8+ years of experience</p>
+                            <p class="about">Kid Friendly Dental Care & Preventive Dentistry</p>
+                            <a href="appointment.html" class="btn-book">Book Appointment</a>
+                        </div>
+                   
+
+                      
+                            <div class="doctor-card">
+                                <img src="https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2026-06/dr-chirag-shah.jpg">
+                                <h3>Dr. Chirag Shah</h3>
+                                <p class="speciality">Endodontist | MDS</p>
+                                <p class="exp">10+ years of experience</p>
+                                <p class="about">Root Canal Treatment & Laser Dentistry Expert</p>
+                                <a href="appointment.html" class="btn-book">Book Appointment</a>
+                            </div>
+
+                            <div class="doctor-card">
+                                <img src="https://content3.jdmagicbox.com/v2/comp/noida/f8/011pxx11.xx11.250925144203.g7f8/catalogue/surmayee-dental-studio-noida-sector-131-noida-dentists-ouno1eaoc8.jpg">
+                                <h3>Dr. Kavita Mehta</h3>
+                                <p class="speciality">Cosmetic Dentist | MDS</p>
+                                <p class="exp">9+ years of experience</p>
+                                <p class="about">Veeners, Teeth Whitening & Smile Makeover</p>
+                                <a href="appointment.html" class="btn-book">Book Appointment</a>
+                            </div>
+
+                            <div class="doctor-card">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScxEpr8WiPYvl4FVdMb8ofLf3S0gAuiKiXOdS9zuVJ9gT_XBD47Mw988eO&s=10">
+                                <h3>Dr. Rajesh Singh</h3>
+                                <p class="speciality">Prosthodontist | MDS</p>
+                                <p class="exp">10+ years of experience</p>
+                                <p class="about">Dentures, Crowns, Bridges & full Mouth Rehab</p>
+                                <a href="appointment.html" class="btn-book">Book Appointment</a>
+                            </div>
+
+                            <div class="doctor-card">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5GEFLdjDSJi0gi3dTtLgNioKg7R_FiK6aIpn8tYnyxfn924dTSc9P6qXm&s=10">
+                                <h3>Dr. Neha Gupta</h3>
+                                <p clss="speciality">Periodontist | MDS</p>
+                                <p class="exp">8+ years of experience</p>
+                                <p class="about">Gum Treatment, Scaling & Laser gum surgery</p>
+                                <a href="appointment.html" class="btn-book">Book Appointment</a>
+                            </div>
+                        </div>
+        
+                    <footer>
+              
+                    <p>&copy; 2026 Bright Smile Dental Clinic. All rights reserved.</p>
+
+                        <small>&#9990; 123-456-7890  | &#9993; brightsmileclinic@gmail  | &#128205; Nagpur, Maharashtra</small>
+                    </footer>
+                    <script>
+                        const menuBtn = document.getElementById('menuBtn');
+                        const navMenu = document.getElementById('navMenu');
+
+                        menuBtn.addEventListener('click', () => {
+                            const isOpen = navMenu.classList.toggle('active');
+                            menuBtn.setAttribute('aria-expanded', isOpen);
+                            menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+                        });
+
+                        navMenu.querySelectorAll('a').forEach((link) => {
+                            link.addEventListener('click', () => {
+                                navMenu.classList.remove('active');
+                                menuBtn.setAttribute('aria-expanded', 'false');
+                                menuBtn.setAttribute('aria-label', 'Open navigation menu');
+                            });
+                        });
+                    </script>
+    </body>
+</html>
