@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BrightSmile Dental Clinic</title>
+
+    <link rel="stylesheet" href="incss.css">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="navbar">
+
+            <div class="logo">
+                <a href="index.html"><img src="bsilogo.png" alt="logo"></a>
+                
+            </div>
+
+            <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+            <nav id="navMenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="testimonial.html">Testimonials</a></li>
+                    <li><a href="doctor.html">Doctor's Directory</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="appointment.html" class="btn1">Book Appointment</a></li>
+                </ul>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>Your Smile Deserves the Best Care</h1>
+
+            <p>
+                Welcome to <strong>BrightSmile Dental Clinic</strong>, where modern
+                dentistry meets compassionate care. Our experienced dental team is
+                committed to helping patients achieve healthy, confident smiles using
+                advanced technology in a comfortable environment.
+            </p>
+
+            <a href="appointment.html" class="btn">Book Appointment</a>
+
+        </div>
+
+        <div class="hero-image">
+            🦷
+        </div>
+
+    </section>
+
+    <section id="about">
+
+        <h2 class="section-title">About Our Clinic</h2>
+
+        <p class="section-text">
+            BrightSmile Dental Clinic provides comprehensive dental care for
+            children, adults, and families. From routine checkups and preventive
+            care to cosmetic dentistry and restorative treatments, we are dedicated
+            to delivering exceptional oral healthcare with personalized attention.
+        </p>
+
+    </section>
+
+    <section id="services">
+
+        <h2 class="section-title">Our Services</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>🪥 General Dentistry</h3>
+                <p>Routine exams, professional cleanings, fillings, and preventive care.</p>
+            </div>
+
+            <div class="card">
+                <h3>😁 Cosmetic Dentistry</h3>
+                <p>Smile makeovers, veneers, teeth whitening, and aesthetic treatments.</p>
+            </div>
+
+            <div class="card">
+                <h3>🦷 Dental Implants</h3>
+                <p>Long-lasting replacement solutions for missing teeth.</p>
+            </div>
+
+            <div class="card">
+                <h3>👶 Pediatric Dentistry</h3>
+                <p>Gentle dental care designed especially for children.</p>
+            </div>
+
+            <div class="card">
+                <h3>🦷 Orthodontics</h3>
+                <p>Braces and clear aligners to straighten your smile.</p>
+            </div>
+
+            <div class="card">
+                <h3>🚨 Emergency Dental Care</h3>
+                <p>Quick treatment for pain, broken teeth, and urgent dental issues.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="why">
+
+        <h2 class="section-title">Why Choose BrightSmile?</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Experienced Dentists</h3>
+                <p>Highly trained professionals focused on patient comfort and quality care.</p>
+            </div>
+
+            <div class="card">
+                <h3>Modern Equipment</h3>
+                <p>Digital diagnostics and advanced treatment technology.</p>
+            </div>
+
+            <div class="card">
+                <h3>Comfortable Environment</h3>
+                <p>A clean, relaxing, and welcoming clinic for every patient.</p>
+            </div>
+
+            <div class="card">
+                <h3>Personalized Care</h3>
+                <p>Customized treatment plans designed around your dental needs.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cta" id="contact">
+
+        <h2>Ready for a Healthier Smile?</h2>
+
+        <p>
+            Schedule your appointment today and let our experienced dental team help
+            you achieve lifelong oral health.
+        </p>
+
+        <a href="contact.html" class="btn">Call Now</a>
+
+    </section>
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div>
+                <h2>BrightSmile Dental Clinic</h2>
+                <p>
+                    Healthy Smiles • Happy Lives
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="testimonial.html">Testimonials</a></li>
+                    <li><a href="doctor.html">Doctor's Directory</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>📍 Beside Jntu MetroStation, Hyderabad</p>
+                <p>📞+91 98765 43211</p>
+                <p>✉ info@brightsmile.com</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 BrightSmile Dental Clinic. All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <script>
+
+        function toggleMenu() {
+            document.getElementById("navMenu").classList.toggle("active");
+        }
+
+        document.querySelectorAll("nav a").forEach(link => {
+            link.addEventListener("click", () => {
+                document.getElementById("navMenu").classList.remove("active");
+            });
+        });
+
+    </script>
+
+</body>
+
+</html>
